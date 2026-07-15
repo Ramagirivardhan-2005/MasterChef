@@ -1,0 +1,21 @@
+              precision    recall  f1-score   support
+
+        Bean       0.05      0.06      0.05       200
+Bitter_Gourd       0.08      0.07      0.08       200
+Bottle_Gourd       0.07      0.07      0.07       200
+     Brinjal       0.07      0.08      0.07       200
+    Broccoli       0.11      0.13      0.12       200
+     Cabbage       0.04      0.06      0.05       200
+    Capsicum       0.07      0.07      0.07       200
+      Carrot       0.05      0.04      0.05       200
+ Cauliflower       0.07      0.07      0.07       200
+    Cucumber       0.05      0.04      0.05       200
+      Papaya       0.06      0.06      0.06       200
+      Potato       0.03      0.03      0.03       200
+     Pumpkin       0.05      0.04      0.04       200
+      Radish       0.06      0.06      0.06       200
+      Tomato       0.09      0.09      0.09       200
+
+    accuracy                           0.06      3000
+   macro avg       0.06      0.06      0.06      3000
+weighted avg       0.06      0.06      0.06      3000

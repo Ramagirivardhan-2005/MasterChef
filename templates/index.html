@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaSTER CHEF - Vegetable Recognition & Recipes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🥦 MaSTER CHEF</h1>
+            <p>AI-Powered Vegetable Recognition & Smart Recipe Generator</p>
+        </header>
+
+        <!-- Enhanced About Section -->
+        <div class="section" id="about-section">
+            <h2>🌟 About MASTER CHEF - Your Smart Culinary Assistant</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="about-paragraph">
+                        <h3>🍽️ Transform Your Cooking Experience</h3>
+                        <p>MaSTER CHEF revolutionizes home cooking with cutting-edge AI technology that identifies vegetables from images and generates authentic regional recipes tailored to your location and dietary preferences.</p>
+                    </div>
+                    <div class="about-paragraph">
+                        <h3>🚀 Why Choose MaSTER CHEF?</h3>
+                        <ul class="features-list">
+                            <li>🤖 AI-powered accurate vegetable recognition with 95%+ accuracy</li>
+                            <li>🌍 Regional recipes preserving authentic flavors and cooking techniques</li>
+                            <li>📊 Comprehensive nutritional analysis for informed dietary choices</li>
+                            <li>👨‍👩‍👧‍👦 Smart serving size customization for families and gatherings</li>
+                            <li>🌐 Multi-language support embracing culinary diversity</li>
+                            <li>⏱️ Real-time cooking time estimations for perfect meal planning</li>
+                            <li>🍰 Automatic sweets & shakes suggestions for suitable vegetables</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Master Chef Cooking" class="about-main-img">
+                    <p class="image-caption">Transform your cooking journey with intelligent recipe suggestions and health-conscious meal planning!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Upload Section -->
+        <div class="section" id="upload-section">
+            <h2>📁 Upload Vegetable Image</h2>
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <div class="upload-placeholder">
+                    <span>📷 Click to upload vegetable image</span>
+                    <p>Supported formats: JPG, JPEG, PNG, GIF, BMP, TIFF</p>
+                </div>
+                <img id="preview-image" style="display: none;">
+            </div>
+            <button id="predict-btn" class="btn primary" style="display: none;">🔍 Predict Vegetable</button>
+        </div>
+
+        <!-- Results Section -->
+        <div class="section" id="results-section" style="display: none;">
+            <h2>🎯 Prediction Results</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <img id="result-image" src="" alt="Uploaded vegetable">
+                    <div class="result-info">
+                        <h3 id="vegetable-name"></h3>
+                        <p class="confidence" id="confidence-score"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="nutrients-btn" class="btn secondary">📊 Nutrients Details</button>
+                <button id="recipes-btn" class="btn secondary">🍳 Get All Recipes</button>
+            </div>
+        </div>
+
+        <!-- Nutrients Section -->
+        <div class="section" id="nutrients-section" style="display: none;">
+            <h2>📊 Nutritional Information</h2>
+            <div class="nutrients-grid" id="nutrients-content"></div>
+        </div>
+
+        <!-- Recipes Section -->
+        <div class="section" id="recipes-section" style="display: none;">
+            <h2>🍳 Available Recipes</h2>
+            <div id="regional-info" class="regional-info"></div>
+            <div class="recipes-list" id="recipes-content"></div>
+        </div>
+
+        <!-- Recipe Details Section -->
+        <div class="section" id="recipe-details-section" style="display: none;">
+            <div class="recipe-header">
+                <h2 id="recipe-details-title"></h2>
+                <div class="serving-selector">
+                    <label for="serving-size">👨‍👩‍👧‍👦 Serving Size:</label>
+                    <select id="serving-size">
+                        <option value="1">1 Person</option>
+                        <option value="2" selected>2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="6">6 People</option>
+                    </select>
+                    <button id="update-serving" class="btn primary">Update Quantities</button>
+                </div>
+            </div>
+            
+            <div class="recipe-tabs">
+                <button class="tab-btn active" data-tab="about">ℹ️ About</button>
+                <button class="tab-btn" data-tab="ingredients">🛒 Ingredients</button>
+                <button class="tab-btn" data-tab="procedure">👩‍🍳 Procedure</button>
+                <button class="tab-btn" data-tab="tips">💡 Tips</button>
+                <button class="tab-btn" data-tab="health">❤️ Health</button>
+                <button class="tab-btn" data-tab="time">⏱️ Time</button>
+            </div>
+            
+            <div class="tab-content">
+                <div id="about-tab" class="tab-pane active">
+                    <div id="about-content"></div>
+                </div>
+                <div id="ingredients-tab" class="tab-pane">
+                    <div class="serving-info">
+                        <p>Ingredients for <span id="current-serving">2</span> people:</p>
+                    </div>
+                    <ul id="ingredients-content"></ul>
+                </div>
+                <div id="procedure-tab" class="tab-pane">
+                    <ol id="procedure-content"></ol>
+                </div>
+                <div id="tips-tab" class="tab-pane">
+                    <div class="tips-grid">
+                        <div class="tip-section">
+                            <h4>Preparation Tips</h4>
+                            <div id="prep-tips-content"></div>
+                        </div>
+                        <div class="tip-section">
+                            <h4>Final Tips</h4>
+                            <div id="final-tips-content"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="health-tab" class="tab-pane">
+                    <div class="health-grid-details">
+                        <div class="health-section">
+                            <h4>💚 Health Benefits</h4>
+                            <div id="health-benefits-content"></div>
+                        </div>
+                        <div class="health-section">
+                            <h4>⚠️ Considerations</h4>
+                            <div id="health-considerations-content"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="time-tab" class="tab-pane">
+                    <div id="time-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
